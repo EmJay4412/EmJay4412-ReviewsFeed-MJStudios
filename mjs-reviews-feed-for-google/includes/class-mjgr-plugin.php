@@ -685,13 +685,26 @@ final class MJGR_Google_Reviews {
 
     /* ------------------------------------------------------------ filtering */
 
-    public static function visible_reviews($min_rating = null, $limit = null) {
+    /** Stored reviews as id => "Name (5 stars)", for the "Show only these reviews" list. */
+    public static function choices() {
+        $out = [];
+        foreach (self::reviews() as $id => $rv) {
+            if (empty($rv['hidden'])) {
+                /* translators: 1: reviewer name, 2: star rating */
+                $out[$id] = sprintf(__('%1$s (%2$d stars)', 'mjs-reviews-feed-for-google'), $rv['author'], (int) $rv['rating']);
+            }
+        }
+        return $out;
+    }
+
+    /** $ids: show only these reviews (they still have to pass the star filter and not be hidden). */
+    public static function visible_reviews($min_rating = null, $limit = null, $ids = []) {
         $s = self::settings();
         $min = $min_rating === null ? (int) $s['min_rating'] : (int) $min_rating;
         $limit = $limit === null ? (int) $s['limit'] : (int) $limit;
         $out = [];
-        foreach (self::reviews() as $rv) {
-            if (!empty($rv['hidden'])) {
+        foreach (self::reviews() as $id => $rv) {
+            if (!empty($rv['hidden']) || ($ids && !in_array($id, $ids, true))) {
                 continue;
             }
             if ($min > 0 && (int) $rv['rating'] < $min) {
@@ -753,17 +766,20 @@ final class MJGR_Google_Reviews {
             'min_rating' => '',
             'limit'      => '',
             'summary'    => $s['show_summary'] ? 'yes' : 'no',
+            'reviews'    => '',
         ], $atts, 'mj_google_reviews');
         $layout = in_array($a['layout'], ['carousel', 'grid', 'list'], true) ? $a['layout'] : 'carousel';
         $min = $a['min_rating'] === '' ? null : max(0, min(5, (int) $a['min_rating']));
         $limit = $a['limit'] === '' ? null : max(1, min(50, (int) $a['limit']));
-        return self::render($layout, $min, $limit, $a['summary'] !== 'no');
+        $ids = preg_split('/[\s,]+/', (string) $a['reviews'], -1, PREG_SPLIT_NO_EMPTY);
+        return self::render($layout, $min, $limit, $a['summary'] !== 'no', $ids);
     }
 
-    public static function render($layout = 'carousel', $min = null, $limit = null, $summary = true) {
+    /** With $ids the widget shows just those reviews, a "View on Google" link on each card and no "Write a review" button. */
+    public static function render($layout = 'carousel', $min = null, $limit = null, $summary = true, $ids = []) {
         $s = self::settings();
         $sum = get_option(self::OPT_SUM, []);
-        $reviews = self::visible_reviews($min, $limit);
+        $reviews = self::visible_reviews($min, $limit, $ids);
         self::$instance_count++;
         $uid = 'mjgr-' . self::$instance_count;
         $name = $sum['name'] ?? $s['place_name'];
@@ -798,7 +814,7 @@ final class MJGR_Google_Reviews {
                         ?></p>
                     </div>
                 </div>
-                <?php if (!empty($s['show_button']) && $review_uri) : ?>
+                <?php if (!$ids && !empty($s['show_button']) && $review_uri) : ?>
                     <a class="mjgr__write" href="<?php echo esc_url($review_uri); ?>" target="_blank" rel="noopener nofollow"><?php echo wp_kses(self::google_logo(18), self::allowed_html()); ?><span><?php esc_html_e('Write a review', 'mjs-reviews-feed-for-google'); ?></span></a>
                 <?php endif; ?>
             </div>
@@ -833,6 +849,9 @@ final class MJGR_Google_Reviews {
                             <?php if (trim((string) $rv['text']) !== '') : ?>
                                 <div class="mjgr__text" id="<?php echo esc_attr($text_id); ?>"><?php echo nl2br(esc_html($rv['text'])); ?></div>
                                 <button type="button" class="mjgr__more" aria-expanded="false" aria-controls="<?php echo esc_attr($text_id); ?>" hidden><?php esc_html_e('Read more', 'mjs-reviews-feed-for-google'); ?></button>
+                            <?php endif; ?>
+                            <?php if ($ids && $all_uri) : ?>
+                                <a class="mjgr__verify" href="<?php echo esc_url($all_uri); ?>" target="_blank" rel="noopener nofollow"><?php esc_html_e('View on Google', 'mjs-reviews-feed-for-google'); ?></a>
                             <?php endif; ?>
                         </article>
                     <?php endforeach; ?>

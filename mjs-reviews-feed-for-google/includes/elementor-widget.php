@@ -33,6 +33,9 @@ function mjgr_register_elementor_widget($widgets_manager) {
                 $this->add_control('limit', ['label' => 'Maximum reviews', 'type' => \Elementor\Controls_Manager::NUMBER, 'min' => 1, 'max' => 50, 'default' => '']);
                 $this->add_control('summary_mode', ['label' => 'Rating summary', 'type' => \Elementor\Controls_Manager::SELECT, 'default' => '',
                     'options' => ['' => 'Use plugin setting', 'yes' => 'Show', 'no' => 'Hide']]);
+                // The key is mjs_pick because sites set it with a code snippet before 1.3.0.
+                $this->add_control('mjs_pick', ['label' => 'Show only these reviews', 'type' => \Elementor\Controls_Manager::SELECT2, 'multiple' => true, 'label_block' => true,
+                    'options' => MJGR_Google_Reviews::choices(), 'default' => [], 'description' => 'Leave empty to show all reviews.']);
                 $this->add_control('note', ['type' => \Elementor\Controls_Manager::RAW_HTML, 'raw' => 'Business, star filter and colours are managed in WP Admin &gt; Google Reviews.', 'content_classes' => 'elementor-descriptor']);
                 $this->end_controls_section();
             }
@@ -50,7 +53,7 @@ function mjgr_register_elementor_widget($widgets_manager) {
                     }
                 }
                 $summary = $mode === '' ? (bool) MJGR_Google_Reviews::settings()['show_summary'] : $mode === 'yes';
-                echo wp_kses(MJGR_Google_Reviews::render($layout, $min, $limit, $summary), MJGR_Google_Reviews::allowed_html());
+                echo wp_kses(MJGR_Google_Reviews::render($layout, $min, $limit, $summary, array_filter((array) ($s['mjs_pick'] ?? []), 'is_string')), MJGR_Google_Reviews::allowed_html());
             }
         }
     }

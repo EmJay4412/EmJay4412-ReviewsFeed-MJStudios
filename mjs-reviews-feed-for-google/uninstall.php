@@ -13,4 +13,5 @@ foreach (['mjgr_settings', 'mjgr_api_key', 'mjgr_serpapi_key', 'mjgr_reviews', '
     delete_option($mjgr_option);
 }
 delete_transient('mjgr_fetch_lock');
+delete_site_transient('mjgr_update_info');
 wp_clear_scheduled_hook('mjgr_daily_fetch');

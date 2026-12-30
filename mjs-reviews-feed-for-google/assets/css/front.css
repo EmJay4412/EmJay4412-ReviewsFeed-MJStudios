@@ -32,6 +32,7 @@
 .mjgr .mjgr__text.is-open{display:block;-webkit-line-clamp:unset;line-clamp:unset}
 .mjgr .mjgr__more{align-self:flex-start;margin:-2px 0 0;padding:0;border:0;background:none;box-shadow:none;min-height:0;font:inherit;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--mjgr-accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .mjgr .mjgr__more:hover{background:none;color:var(--mjgr-accent)}
+.mjgr .mjgr__verify{align-self:flex-start;margin-top:auto;font-size:14px;font-weight:600;line-height:1.4;color:var(--mjgr-accent);text-decoration:underline;text-underline-offset:3px}
 .mjgr .mjgr__attr{margin:6px 0 0;font-size:12px;color:var(--mjgr-muted);text-align:right}
 .mjgr button:focus-visible,.mjgr a:focus-visible,.mjgr .mjgr__track:focus-visible{outline:2px solid var(--mjgr-accent);outline-offset:3px}
 /* carousel: the padding inside the scroll area keeps card shadows from being clipped */

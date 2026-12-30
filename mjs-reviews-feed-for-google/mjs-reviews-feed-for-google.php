@@ -1,13 +1,14 @@
 <?php
 /**
- * Plugin Name:       MJS Reviews Feed for Google
+ * Plugin Name:       Google Reviews Feed by MJ Studios
  * Plugin URI:        https://mjstudios.tech/
  * Description:       Show your Google reviews in a clean, accessible carousel, grid or list. Automatic daily, weekly or monthly updates, star filters, a shortcode and an Elementor widget. Fonts follow your theme automatically.
- * Version:           1.2.3
+ * Version:           1.3.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            MJ Studios
  * Author URI:        https://mjstudios.tech/
+ * Update URI:        https://github.com/EmJay4412/EmJay4412-ReviewsFeed-MJStudios
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       mjs-reviews-feed-for-google
@@ -19,13 +20,16 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MJGR_VERSION', '1.2.3');
+define('MJGR_VERSION', '1.3.0');
 define('MJGR_FILE', __FILE__);
 define('MJGR_DIR', plugin_dir_path(__FILE__));
 define('MJGR_URL', plugin_dir_url(__FILE__));
 
 require_once MJGR_DIR . 'includes/class-mjgr-plugin.php';
 require_once MJGR_DIR . 'includes/elementor-widget.php';
+require_once MJGR_DIR . 'includes/class-mjgr-updater.php';
+
+MJGR_Updater::boot();
 
 add_action('elementor/widgets/register', 'mjgr_register_elementor_widget');
 

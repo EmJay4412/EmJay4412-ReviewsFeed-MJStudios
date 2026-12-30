@@ -1,10 +1,10 @@
-=== MJS Reviews Feed for Google ===
+=== Google Reviews Feed by MJ Studios ===
 Contributors: mjstudios
 Tags: google reviews, reviews, testimonials, elementor, carousel
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Show your Google reviews in a clean carousel, grid or list, updated automaticall
 
 == Description ==
 
-MJS Reviews Feed for Google displays your business's Google reviews on your website and keeps them up to date on its own.
+Google Reviews Feed by MJ Studios displays your business's Google reviews on your website and keeps them up to date on its own.
 
 * **Automatic updates.** Pick daily, weekly or monthly and a time; new reviews are added on that schedule. A "Fetch reviews now" button is there too.
 * **Star filter.** Show only 5-star reviews, 4 stars and up, 3, 2, 1 and up, or all reviews. Optionally hide star-only reviews with no text, and hide any single review.
@@ -35,7 +35,7 @@ This plugin is not affiliated with or endorsed by Google.
 
 `[mj_google_reviews]`
 
-Options: `layout="carousel|grid|list"`, `min_rating="5|4|3|2|1|0"` (0 = all), `limit="12"`, `summary="yes|no"`.
+Options: `layout="carousel|grid|list"`, `min_rating="5|4|3|2|1|0"` (0 = all), `limit="12"`, `summary="yes|no"`, `reviews="id,id"` (show only these).
 
 == External services ==
 
@@ -50,6 +50,11 @@ This plugin connects to third-party services to fetch your reviews. Nothing is s
 * What is sent: your Google API key, the Place ID or the text you entered to find your business, and your site's language code.
 * When: when you connect a business, when you click "Fetch reviews now", and daily, weekly or monthly at the time you choose.
 * Terms: https://cloud.google.com/maps-platform/terms  Privacy: https://policies.google.com/privacy
+
+**GitHub**
+* What is sent: a request for one public file with the newest version number. Nothing about your website or visitors.
+* When: when WordPress checks for updates.
+* Terms and privacy: https://docs.github.com/site-policy
 
 **Google (in your visitors' browsers)**
 * Reviewer profile photos are loaded from Google's image servers (googleusercontent.com), and the "Write a review" and review count links open Google Maps.
@@ -87,6 +92,11 @@ Deleting the plugin from the Plugins screen removes its settings, API keys and s
 2. The settings screen: connection, display filters, update schedule and a live front-end preview.
 
 == Changelog ==
+
+= 1.3.0 =
+* New name: Google Reviews Feed by MJ Studios. Your settings and reviews stay as they are.
+* New: "Show only these reviews" in the Elementor widget, and reviews="id,id" in the shortcode, to choose the reviews each page shows. Every chosen review has a "View on Google" link.
+* New: updates from MJ Studios show on the Plugins and Updates screens.
 
 = 1.2.3 =
 * Fix: long reviews now scroll inside the popup on phones, and the popup fits the visible screen.
