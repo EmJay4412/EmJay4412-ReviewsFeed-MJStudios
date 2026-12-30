@@ -1,0 +1,31 @@
+.mjgr-admin{max-width:1180px}
+.mjgr-admin h1{display:flex;align-items:center;gap:10px;font-size:24px;margin:8px 0 18px}
+.mjgr-admin .mjgr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.mjgr-admin .mjgr-card{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:22px 24px;margin-bottom:20px}
+.mjgr-admin .mjgr-card h2{font-size:16px;margin:0 0 4px}
+.mjgr-admin .mjgr-card>p.desc{margin:0 0 16px;color:#646970}
+.mjgr-admin .mjgr-field{margin:0 0 16px}
+.mjgr-admin .mjgr-field>label{display:block;font-weight:600;margin-bottom:6px}
+.mjgr-admin .mjgr-check{display:block;margin:0 0 8px}
+.mjgr-admin .mjgr-field input[type=text],.mjgr-admin .mjgr-field input[type=password],.mjgr-admin .mjgr-field select{width:100%;max-width:520px}
+.mjgr-admin .mjgr-help{color:#646970;font-size:12.5px;margin:6px 0 0}
+.mjgr-admin .mjgr-status{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.mjgr-admin .mjgr-stat b{display:block;font-size:20px;line-height:1.25}
+.mjgr-admin .mjgr-stat span{color:#646970;font-size:12.5px}
+.mjgr-admin .mjgr-pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.mjgr-admin .ok{background:#e7f6ec;color:#116329}.mjgr-admin .bad{background:#fcebea;color:#8a1f11}.mjgr-admin .muted{background:#f0f0f1;color:#50575e}
+.mjgr-admin table.mjgr-table{width:100%;border-collapse:collapse}
+.mjgr-admin .mjgr-table th,.mjgr-admin .mjgr-table td{padding:10px 8px;border-bottom:1px solid #f0f0f1;text-align:left;vertical-align:top}
+.mjgr-admin .mjgr-table tr.is-hidden td{opacity:.5}
+.mjgr-admin .mjgr-snip{max-width:520px;color:#3c434a}
+.mjgr-admin code.mjgr-code{display:block;padding:10px 12px;background:#f6f7f7;border:1px solid #dcdcde;border-radius:4px;margin:6px 0 10px;user-select:all}
+.mjgr-admin .mjgr-preview-frame{display:block;width:100%;height:640px;border:0;border-radius:6px;background:#f9f8f6}
+.mjgr-admin .mjgr-row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.mjgr-admin .mjgr-row label{display:block;font-weight:600;margin-bottom:6px}
+.mjgr-admin .mjgr-stars-cell{white-space:nowrap;color:#F5B301;letter-spacing:1px}
+.mjgr-admin .mjgr-secret{position:relative;display:block;max-width:520px}
+.mjgr-admin .mjgr-secret input{width:100%;max-width:none;padding-right:40px}
+.mjgr-admin .mjgr-eye{position:absolute;top:0;right:0;height:100%;width:38px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#646970;cursor:pointer;border-radius:0 4px 4px 0}
+.mjgr-admin .mjgr-eye:hover{color:#1d2327}
+.mjgr-admin .mjgr-eye:focus-visible{outline:2px solid #2271b1;outline-offset:-2px}
+@media (max-width:1100px){.mjgr-admin .mjgr-grid{grid-template-columns:1fr}}
