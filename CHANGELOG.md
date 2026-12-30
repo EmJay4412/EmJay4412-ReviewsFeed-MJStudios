@@ -1,6 +1,10 @@
 # Changelog
 
 
+## 1.3.1
+
+- New: "Show this review first" in the Elementor widget, and `first="id"` in the shortcode. The other reviews follow, newest first.
+
 ## 1.3.0
 
 - New name: Google Reviews Feed by MJ Studios. Your settings and reviews stay as they are.

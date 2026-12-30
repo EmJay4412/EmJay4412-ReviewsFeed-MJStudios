@@ -4,7 +4,7 @@ Tags: google reviews, reviews, testimonials, elementor, carousel
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,7 @@ This plugin is not affiliated with or endorsed by Google.
 
 `[mj_google_reviews]`
 
-Options: `layout="carousel|grid|list"`, `min_rating="5|4|3|2|1|0"` (0 = all), `limit="12"`, `summary="yes|no"`, `reviews="id,id"` (show only these).
+Options: `layout="carousel|grid|list"`, `min_rating="5|4|3|2|1|0"` (0 = all), `limit="12"`, `summary="yes|no"`, `reviews="id,id"` (show only these), `first="id"` (show this review first).
 
 == External services ==
 
@@ -92,6 +92,9 @@ Deleting the plugin from the Plugins screen removes its settings, API keys and s
 2. The settings screen: connection, display filters, update schedule and a live front-end preview.
 
 == Changelog ==
+
+= 1.3.1 =
+* New: "Show this review first" in the Elementor widget, and first="id" in the shortcode. The other reviews follow, newest first.
 
 = 1.3.0 =
 * New name: Google Reviews Feed by MJ Studios. Your settings and reviews stay as they are.

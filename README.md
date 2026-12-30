@@ -4,15 +4,15 @@
 
 **Show your Google reviews on your WordPress website, always up to date.**
 
-![Version](https://img.shields.io/badge/version-1.3.0-9FE870?labelColor=163300)
+![Version](https://img.shields.io/badge/version-1.3.1-9FE870?labelColor=163300)
 ![WordPress 6.2+](https://img.shields.io/badge/WordPress-6.2%2B-21759B)
 ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4)
 ![Works with Elementor](https://img.shields.io/badge/Elementor-widget%20included-92003B)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
 
-<a href="https://github.com/EmJay4412/EmJay4412-ReviewsFeed-MJStudios/raw/main/releases/mjs-reviews-feed-for-google-1.3.0.zip"><img src=".github/download-button.svg" width="460" alt="Download the plugin"></a>
+<a href="https://github.com/EmJay4412/EmJay4412-ReviewsFeed-MJStudios/raw/main/releases/mjs-reviews-feed-for-google-1.3.1.zip"><img src=".github/download-button.svg" width="460" alt="Download the plugin"></a>
 
-Version 1.3.0, ready to install in WordPress
+Version 1.3.1, ready to install in WordPress
 
 <img src=".github/images/carousel.png" alt="Carousel of Google reviews with the overall rating and a Write a review button">
 
@@ -32,7 +32,7 @@ It's a good fit for local businesses, clinics, law firms, restaurants, trades an
 | --- | --- |
 | **Updates itself** | Fetches new reviews daily, weekly or monthly, at the time you choose. |
 | **Three layouts** | Carousel, grid or list, all with touch and phone support. |
-| **You choose what shows** | Filter by stars, hide single reviews, or pick the exact reviews for each page. |
+| **You choose what shows** | Filter by stars, hide single reviews, pick the exact reviews for each page, and choose which one comes first. |
 | **Links to the source** | Your rating links to Google, and picked reviews get a "View on Google" link. |
 | **Matches your website** | Uses your theme's fonts, button style and Elementor colours. |
 | **Collects new reviews** | An optional "Write a review" button opens your Google review form. |
@@ -76,7 +76,7 @@ See every stored review, and hide any you don't want on your website.
 
 ## Install
 
-1. [Download the zip](https://github.com/EmJay4412/EmJay4412-ReviewsFeed-MJStudios/raw/main/releases/mjs-reviews-feed-for-google-1.3.0.zip). Don't unzip it.
+1. [Download the zip](https://github.com/EmJay4412/EmJay4412-ReviewsFeed-MJStudios/raw/main/releases/mjs-reviews-feed-for-google-1.3.1.zip). Don't unzip it.
 2. In WordPress, go to **Plugins > Add New Plugin > Upload Plugin**, choose the zip and click **Install Now**, then **Activate**.
 3. Open **Google Reviews** in the menu. Choose a review source, paste your API key and your Google Maps link, and save.
 4. Click **Fetch reviews now**.
@@ -114,6 +114,7 @@ Both services have their own prices and limits, so check those before you start.
 | `limit` | The most reviews to show, such as `12` |
 | `summary` | `yes` or `no`, for the rating block on top |
 | `reviews` | Review ids separated by commas, to show only those |
+| `first` | The id of the review to show first |
 
 ## Questions
 

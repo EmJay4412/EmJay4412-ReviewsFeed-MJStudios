@@ -698,7 +698,7 @@ final class MJGR_Google_Reviews {
     }
 
     /** $ids: show only these reviews (they still have to pass the star filter and not be hidden). */
-    public static function visible_reviews($min_rating = null, $limit = null, $ids = []) {
+    public static function visible_reviews($min_rating = null, $limit = null, $ids = [], $first = '') {
         $s = self::settings();
         $min = $min_rating === null ? (int) $s['min_rating'] : (int) $min_rating;
         $limit = $limit === null ? (int) $s['limit'] : (int) $limit;
@@ -713,10 +713,13 @@ final class MJGR_Google_Reviews {
             if (!empty($s['require_text']) && trim((string) $rv['text']) === '') {
                 continue;
             }
-            $out[] = $rv;
+            $out[$id] = $rv;
         }
-        usort($out, function ($a, $b) { return (int) $b['time'] <=> (int) $a['time']; });
-        return array_slice($out, 0, max(1, $limit));
+        uasort($out, function ($a, $b) { return (int) $b['time'] <=> (int) $a['time']; });
+        if ($first !== '' && isset($out[$first])) {
+            $out = [$first => $out[$first]] + $out;
+        }
+        return array_slice(array_values($out), 0, max(1, $limit));
     }
 
     /* --------------------------------------------------------------- render */
@@ -767,19 +770,20 @@ final class MJGR_Google_Reviews {
             'limit'      => '',
             'summary'    => $s['show_summary'] ? 'yes' : 'no',
             'reviews'    => '',
+            'first'      => '',
         ], $atts, 'mj_google_reviews');
         $layout = in_array($a['layout'], ['carousel', 'grid', 'list'], true) ? $a['layout'] : 'carousel';
         $min = $a['min_rating'] === '' ? null : max(0, min(5, (int) $a['min_rating']));
         $limit = $a['limit'] === '' ? null : max(1, min(50, (int) $a['limit']));
         $ids = preg_split('/[\s,]+/', (string) $a['reviews'], -1, PREG_SPLIT_NO_EMPTY);
-        return self::render($layout, $min, $limit, $a['summary'] !== 'no', $ids);
+        return self::render($layout, $min, $limit, $a['summary'] !== 'no', $ids, trim((string) $a['first']));
     }
 
     /** With $ids the widget shows just those reviews, a "View on Google" link on each card and no "Write a review" button. */
-    public static function render($layout = 'carousel', $min = null, $limit = null, $summary = true, $ids = []) {
+    public static function render($layout = 'carousel', $min = null, $limit = null, $summary = true, $ids = [], $first = '') {
         $s = self::settings();
         $sum = get_option(self::OPT_SUM, []);
-        $reviews = self::visible_reviews($min, $limit, $ids);
+        $reviews = self::visible_reviews($min, $limit, $ids, $first);
         self::$instance_count++;
         $uid = 'mjgr-' . self::$instance_count;
         $name = $sum['name'] ?? $s['place_name'];

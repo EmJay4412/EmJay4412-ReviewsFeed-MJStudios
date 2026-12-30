@@ -3,7 +3,7 @@
  * Plugin Name:       Google Reviews Feed by MJ Studios
  * Plugin URI:        https://mjstudios.tech/
  * Description:       Show your Google reviews in a clean, accessible carousel, grid or list. Automatic daily, weekly or monthly updates, star filters, a shortcode and an Elementor widget. Fonts follow your theme automatically.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            MJ Studios
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MJGR_VERSION', '1.3.0');
+define('MJGR_VERSION', '1.3.1');
 define('MJGR_FILE', __FILE__);
 define('MJGR_DIR', plugin_dir_path(__FILE__));
 define('MJGR_URL', plugin_dir_url(__FILE__));
